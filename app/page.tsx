@@ -23,7 +23,7 @@ import {
   Download,
 } from "lucide-react";
 
-export interface ParsedGrievance {
+interface ParsedGrievance {
   caseId: string;
   timestamp: string;
   language: string;
@@ -37,13 +37,13 @@ export interface ParsedGrievance {
   status: "Dispatched" | "Acknowledged by Authority";
 }
 
-export interface LegalActItem {
+interface LegalActItem {
   title: string;
   category: "Labour" | "Criminal & Police" | "Women & Social" | "Cyber & Consumer" | "Welfare & Housing";
   description: string;
 }
 
-  const COMPREHENSIVE_LEGAL_ACTS: LegalActItem[] = [
+const COMPREHENSIVE_LEGAL_ACTS: LegalActItem[] = [
   { title: "Payment of Wages Act, 1936", category: "Labour", description: "Mandates timely wage payment and prohibits unauthorized deductions by contractors." },
   { title: "Minimum Wages Act, 1948", category: "Labour", description: "Guarantees statutory minimum wage rates for skilled and unskilled scheduled workers." },
   { title: "Code on Wages, 2019", category: "Labour", description: "Universalizes minimum wage and timely payment rights across all organized and unorganized sectors." },
@@ -76,7 +76,7 @@ export interface LegalActItem {
   { title: "Prohibition of Child Marriage Act, 2006", category: "Women & Social", description: "Prevents underage marriage and empowers District Child Marriage Prohibition Officers to intervene." },
 ];
 
- const REAL_LIFE_SCENARIOS = [
+const REAL_LIFE_SCENARIOS = [
   {
     id: "wage",
     label: "1. Unpaid Wages & Threat (Mazdoori)",
@@ -109,7 +109,7 @@ export interface LegalActItem {
   },
 ];
 
- const ALL_24_LANGUAGES = [
+const ALL_24_LANGUAGES = [
   { id: "hi-IN", lang: "Hindi / Hinglish (हिन्दी)", defaultText: "Thekedar ne pichle do mahine ki mazdoori nahi di hai aur dhamki de raha hai" },
   { id: "en-IN", lang: "English (India)", defaultText: "The contractor has withheld my wages for the past two months and is threatening me." },
   { id: "mr-IN", lang: "Marathi (मराठी)", defaultText: "ठेकेदाराने गेल्या दोन महिन्यांची मजुरी दिली नाही आणि धमकी देत आहे" },
@@ -176,7 +176,7 @@ const INITIAL_HISTORY: ParsedGrievance[] = [
   },
 ];
 
- function analyzeVoiceGrievance(transcript: string, language: string): ParsedGrievance {
+function analyzeVoiceGrievance(transcript: string, language: string): ParsedGrievance {
   const caseId = `SLX-${Math.floor(1000 + Math.random() * 9000)}`;
   const lower = transcript.toLowerCase();
   const currentDate = new Date().toLocaleDateString("en-IN");
